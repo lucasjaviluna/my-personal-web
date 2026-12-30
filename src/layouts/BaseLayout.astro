@@ -1,0 +1,43 @@
+---
+import ThemeToggle from '../components/ThemeToggle';
+import { languages, ui, type Language } from '../i18n/ui';
+import '../styles/global.css';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = ui[lang];
+const alternate = lang === 'es' ? 'en' : 'es';
+const alternateHref = alternate === 'es' ? '/' : '/en/';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={t.description} />
+    <meta name="color-scheme" content="light dark" />
+    <title>{t.title}</title>
+    <script is:inline>
+      try {
+        const stored = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = stored === 'light' || stored === 'dark' ? stored : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      } catch { document.documentElement.dataset.theme = 'dark'; }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href={lang === 'es' ? '/' : '/en/'} class="brand" aria-label="Lucas Luna — home"><span class="brand-mark">L<span>.</span></span> Lucas Luna</a>
+        <nav aria-label={t.navLabel} class="navigation">
+          <a href="#about">{t.about}</a><a href="#projects">{t.projects}</a><a href="#writing">{t.writing}</a><a href="#contact">{t.contact}</a>
+        </nav>
+        <div class="header-actions">
+          <a class="language-switch" href={alternateHref} hreflang={alternate} lang={alternate} aria-label={`${t.language}: ${languages[alternate]}`}>{alternate.toUpperCase()}</a>
+          <ThemeToggle client:load lightLabel={t.themeLight} darkLabel={t.themeDark} />
+        </div>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer><div class="container footer-inner"><span>© {new Date().getFullYear()} Lucas Luna</span><span>{t.footer}</span></div></footer>
+  </body>
+</html>
