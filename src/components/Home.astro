@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui, type Language } from '../i18n/ui';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<BaseLayout lang={lang}>
+  <section class="hero container grid grid-cols-1 items-center gap-3 pt-[70px] pb-[65px] md:min-h-[570px] md:grid-cols-[1.2fr_.8fr] md:gap-[50px] md:pt-[75px] md:pb-[85px]">
+    <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span>{t.eyebrow}</p><h1>{t.heading}</h1><p class="intro">{t.intro}</p><p class="hero-text">{t.heroText}</p><div class="flex flex-wrap gap-3"><a class="button primary" href="#projects">{t.viewProjects} <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://www.linkedin.com/in/lucasjavierluna">{t.connect} <span aria-hidden="true">↗</span></a></div></div>
+    <div class="hero-art" aria-hidden="true"><div class="art-grid"></div><div class="art-frame"><span class="art-top">&lt; building /&gt;</span><span class="art-symbol">L<span>.</span></span><span class="art-bottom">IDEAS → CODE → IMPACT</span></div><span class="art-plus plus-one">+</span><span class="art-plus plus-two">+</span></div>
+  </section>
+  <section class="section container grid grid-cols-1 items-start gap-5 md:grid-cols-2 md:gap-[50px]" id="about"><div><p class="section-label">{t.aboutLabel}</p><h2>{t.aboutTitle}</h2></div><p class="section-copy">{t.aboutText}</p></section>
+  <section class="section container" id="projects"><div class="mb-9 flex items-end justify-between"><div><p class="section-label">{t.projectsLabel}</p><h2>{t.projectsTitle}</h2></div><span class="heading-mark" aria-hidden="true">↗</span></div><div class="grid grid-cols-1 gap-[18px] md:grid-cols-2">
+    <article class="project-card"><div class="mb-[30px] flex justify-between text-[var(--accent)]"><span class="project-number">01 / AI TOOLING</span><span aria-hidden="true">↗</span></div><h3>Your Gear</h3><p>{t.gearText}</p><a href="https://github.com/lucasjaviluna/your-gear">{t.repo} <span aria-hidden="true">→</span></a></article>
+    <article class="project-card"><div class="mb-[30px] flex justify-between text-[var(--accent)]"><span class="project-number">02 / KNOWLEDGE</span><span aria-hidden="true">↗</span></div><h3>Your Team Knowledge</h3><p>{t.knowledgeText}</p><a href="https://github.com/lucasjaviluna/your-team-knowledge">{t.repo} <span aria-hidden="true">→</span></a></article>
+  </div></section>
+  <section class="section container grid grid-cols-1 items-start gap-5 md:grid-cols-2 md:gap-[50px]" id="writing"><div><p class="section-label">{t.writingLabel}</p><h2>{t.writingTitle}</h2></div><p class="section-copy">{t.writingText}</p></section>
+  <section class="section container" id="contact"><div class="contact-panel flex flex-col items-start justify-between gap-8 md:flex-row md:items-end"><div><p class="section-label">{t.contactLabel}</p><h2>{t.contactTitle}</h2><p>{t.contactText}</p></div><div class="flex shrink-0 flex-wrap gap-3"><a class="button primary" href="https://www.linkedin.com/in/lucasjavierluna">LinkedIn ↗</a><a class="button secondary" href="https://github.com/lucasjaviluna">GitHub ↗</a></div></div></section>
+</BaseLayout>
