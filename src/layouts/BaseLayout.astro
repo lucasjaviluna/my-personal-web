@@ -2,20 +2,21 @@
 import ThemeToggle from '../components/ThemeToggle';
 import { languages, ui, type Language } from '../i18n/ui';
 import '../styles/global.css';
-interface Props { lang: Language }
+interface Props { lang: Language; title?: string; description?: string; alternateHref?: string | null }
 const { lang } = Astro.props;
 const t = ui[lang];
 const alternate = lang === 'es' ? 'en' : 'es';
-const alternateHref = alternate === 'es' ? '/' : '/en/';
+const homeHref = lang === 'es' ? '/' : '/en/';
+const alternateHref = Astro.props.alternateHref === undefined ? (alternate === 'es' ? '/' : '/en/') : Astro.props.alternateHref;
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={t.description} />
+    <meta name="description" content={Astro.props.description ?? t.description} />
     <meta name="color-scheme" content="light dark" />
-    <title>{t.title}</title>
+    <title>{Astro.props.title ?? t.title}</title>
     <script is:inline>
       try {
         const stored = localStorage.getItem('theme');
@@ -29,10 +30,10 @@ const alternateHref = alternate === 'es' ? '/' : '/en/';
       <div class="container header-inner">
         <a href={lang === 'es' ? '/' : '/en/'} class="brand" aria-label="Lucas Luna — home"><span class="brand-mark">L<span>.</span></span> Lucas Luna</a>
         <nav aria-label={t.navLabel} class="navigation">
-          <a href="#about">{t.about}</a><a href="#projects">{t.projects}</a><a href="#writing">{t.writing}</a><a href="#contact">{t.contact}</a>
+          <a href={`${homeHref}#about`}>{t.about}</a><a href={`${homeHref}#projects`}>{t.projects}</a><a href={lang === 'es' ? '/blog/' : '/en/blog/'}>{t.writing}</a><a href={`${homeHref}#contact`}>{t.contact}</a>
         </nav>
         <div class="header-actions">
-          <a class="language-switch" href={alternateHref} hreflang={alternate} lang={alternate} aria-label={`${t.language}: ${languages[alternate]}`}>{alternate.toUpperCase()}</a>
+          {alternateHref && <a class="language-switch" href={alternateHref} hreflang={alternate} lang={alternate} aria-label={`${t.language}: ${languages[alternate]}`}>{alternate.toUpperCase()}</a>}
           <ThemeToggle client:load lightLabel={t.themeLight} darkLabel={t.themeDark} />
         </div>
       </div>

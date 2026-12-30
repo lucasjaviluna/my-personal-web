@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { ui, type Language } from '../i18n/ui';
+import { publishedPosts } from '../lib/posts';
 interface Props { lang: Language }
 const { lang } = Astro.props;
 const t = ui[lang];
+const hasPosts = (await publishedPosts(lang)).length > 0;
 ---
 <BaseLayout lang={lang}>
   <section class="hero container grid grid-cols-1 items-center gap-3 pt-[70px] pb-[65px] md:min-h-[570px] md:grid-cols-[1.2fr_.8fr] md:gap-[50px] md:pt-[75px] md:pb-[85px]">
@@ -15,6 +17,6 @@ const t = ui[lang];
     <article class="project-card"><div class="mb-[30px] flex justify-between text-[var(--accent)]"><span class="project-number">01 / AI TOOLING</span><span aria-hidden="true">↗</span></div><h3>Your Gear</h3><p>{t.gearText}</p><a href="https://github.com/lucasjaviluna/your-gear">{t.repo} <span aria-hidden="true">→</span></a></article>
     <article class="project-card"><div class="mb-[30px] flex justify-between text-[var(--accent)]"><span class="project-number">02 / KNOWLEDGE</span><span aria-hidden="true">↗</span></div><h3>Your Team Knowledge</h3><p>{t.knowledgeText}</p><a href="https://github.com/lucasjaviluna/your-team-knowledge">{t.repo} <span aria-hidden="true">→</span></a></article>
   </div></section>
-  <section class="section container grid grid-cols-1 items-start gap-5 md:grid-cols-2 md:gap-[50px]" id="writing"><div><p class="section-label">{t.writingLabel}</p><h2>{t.writingTitle}</h2></div><p class="section-copy">{t.writingText}</p></section>
+  <section class="section container grid grid-cols-1 items-start gap-5 md:grid-cols-2 md:gap-[50px]" id="writing"><div><p class="section-label">{t.writingLabel}</p><h2>{t.writingTitle}</h2></div><div><p class="section-copy">{hasPosts ? t.blogDescription : t.writingText}</p><a class="back-link inline-block mt-5" href={lang === 'es' ? '/blog/' : '/en/blog/'}>{t.viewWriting} →</a></div></section>
   <section class="section container" id="contact"><div class="contact-panel flex flex-col items-start justify-between gap-8 md:flex-row md:items-end"><div><p class="section-label">{t.contactLabel}</p><h2>{t.contactTitle}</h2><p>{t.contactText}</p></div><div class="flex shrink-0 flex-wrap gap-3"><a class="button primary" href="https://www.linkedin.com/in/lucasjavierluna">LinkedIn ↗</a><a class="button secondary" href="https://github.com/lucasjaviluna">GitHub ↗</a></div></div></section>
 </BaseLayout>

@@ -1,0 +1,25 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui, type Language } from '../i18n/ui';
+import { blogPath, formatDate, postPath, postSlug, publishedPosts, type Post } from '../lib/posts';
+interface Props { lang: Language; post: Post }
+const { lang, post } = Astro.props;
+const t = ui[lang];
+const alternate = lang === 'es' ? 'en' : 'es';
+const translation = (await publishedPosts(alternate)).find((other) => postSlug(other) === postSlug(post));
+const alternateHref = translation ? postPath(alternate, postSlug(translation)) : null;
+const { Content } = await render(post);
+---
+<BaseLayout lang={lang} title={`${post.data.title} | Lucas Luna`} description={post.data.description} alternateHref={alternateHref}>
+  <article class="container py-20 md:py-28">
+    <div class="article-inner">
+      <a class="back-link" href={blogPath(lang)}>← {t.backToBlog}</a>
+      <p class="section-label mt-9"><time datetime={post.data.date}>{formatDate(post.data.date, lang)}</time></p>
+      <h1 class="blog-heading">{post.data.title}</h1>
+      <p class="article-description">{post.data.description}</p>
+      {post.data.tags.length > 0 && <ul class="tag-list" aria-label={t.tags}>{post.data.tags.map((tag) => <li>{tag}</li>)}</ul>}
+      <div class="article-body"><Content /></div>
+    </div>
+  </article>
+</BaseLayout>

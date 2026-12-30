@@ -29,6 +29,32 @@ El selector de tema guarda la preferencia en el navegador cuando el almacenamien
 ## Próximos pasos
 
 - Completar la experiencia, formación y línea de tiempo cuando esté disponible el CV.
-- Definir el contenido inicial y agregar artículos en Markdown con sus traducciones.
+- Definir y publicar el contenido inicial de los artículos.
 - Definir dominio y alojamiento; configurar URL canónicas, sitemap y datos de difusión cuando se conozca la dirección definitiva.
 - Revisar textos, diseño y enlaces de proyectos con Lucas.
+
+## Publicar artículos
+
+Los artículos viven en `src/content/posts/es/` y `src/content/posts/en/`. Los ejemplos incluidos son borradores y no se publican. Para crear una publicación:
+
+1. Creá un archivo `.md` en la carpeta del idioma, por ejemplo `es/mi-articulo.md`. Su ruta será `/blog/mi-articulo/` (en inglés: `/en/blog/mi-articulo/`).
+2. Completá el encabezado y el contenido en Markdown. La fecha debe estar entre comillas y tener formato `AAAA-MM-DD`.
+
+```markdown
+---
+title: "Título del artículo"
+description: "Descripción breve para el listado y buscadores."
+date: "2026-12-30"
+tags: [frontend, aprendizaje]
+draft: true
+---
+
+## Primera sección
+
+Contenido del artículo.
+```
+
+3. Cambiá `draft` a `false` cuando esté listo y ejecutá `npm run build` para verificarlo. Los borradores no generan páginas ni aparecen en listados.
+4. Para vincular una traducción, creá un archivo con la misma ruta y nombre en la carpeta del otro idioma. El selector de idioma aparece en un artículo solo cuando ambas versiones están publicadas. Cada idioma puede publicarse por separado.
+
+Los artículos se ordenan por fecha descendente. Después de integrar los cambios al repositorio, es necesario volver a generar y desplegar el sitio para publicarlos. No hay publicación automática según la fecha.
