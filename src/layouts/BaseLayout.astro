@@ -38,6 +38,6 @@ const alternateHref = alternate === 'es' ? '/' : '/en/';
       </div>
     </header>
     <main id="main"><slot /></main>
-    <footer><div class="container footer-inner"><span>© {new Date().getFullYear()} Lucas Luna</span><span>{t.footer}</span></div></footer>
+    <footer><div class="container footer-inner flex flex-col justify-between gap-1 md:flex-row md:gap-5"><span>© {new Date().getFullYear()} Lucas Luna</span><span>{t.footer}</span></div></footer>
   </body>
 </html>
