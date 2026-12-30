@@ -20,6 +20,7 @@ export const ui = {
     writingText: 'Próximamente voy a compartir artículos sobre desarrollo frontend, docencia e inteligencia artificial aplicada al software.',
     contactLabel: '04 / CONTACTO', contactTitle: 'Sigamos la conversación.',
     contactText: 'Podés encontrarme en LinkedIn y conocer mis proyectos en GitHub.',
+    blogTitle: 'Publicaciones', blogDescription: 'Ideas, notas y aprendizajes sobre desarrollo de software y tecnología.', blogEmpty: 'Todavía no hay publicaciones. ¡Pronto habrá novedades!', backToBlog: 'Volver a publicaciones', tags: 'Temas', viewWriting: 'Ver publicaciones',
     language: 'Idioma', themeLight: 'Cambiar al tema claro', themeDark: 'Cambiar al tema oscuro', footer: 'Hecho para seguir aprendiendo y compartiendo.',
   },
   en: {
@@ -40,6 +41,7 @@ export const ui = {
     writingText: 'I’ll share articles about frontend development, teaching and AI applied to software here soon.',
     contactLabel: '04 / CONTACT', contactTitle: 'Let’s keep in touch.',
     contactText: 'Find me on LinkedIn and explore my projects on GitHub.',
+    blogTitle: 'Writing', blogDescription: 'Ideas, notes and lessons learned about software development and technology.', blogEmpty: 'There are no posts yet. Check back soon!', backToBlog: 'Back to writing', tags: 'Topics', viewWriting: 'View posts',
     language: 'Language', themeLight: 'Switch to light theme', themeDark: 'Switch to dark theme', footer: 'Made to keep learning and sharing.',
   },
 } as const;
