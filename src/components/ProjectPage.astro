@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui, type Language } from '../i18n/ui';
+import { projectPath, type Project } from '../data/projects';
+interface Props { lang: Language; project: Project }
+const { lang, project } = Astro.props;
+const copy = project.copy[lang];
+const t = ui[lang];
+const alternate = lang === 'es' ? 'en' : 'es';
+---
+<BaseLayout lang={lang} title={`${project.name} | Lucas Luna`} description={copy.summary} alternateHref={projectPath(alternate, project.slug)}>
+  <article class="container py-20 md:py-28">
+    <div class="article-inner">
+      <a class="back-link" href={lang === 'es' ? '/#projects' : '/en/#projects'}>← {t.backToProjects}</a>
+      <p class="section-label mt-9">{copy.category}</p>
+      <h1 class="blog-heading">{project.name}</h1>
+      <p class="article-description">{copy.summary}</p>
+      <ul class="tag-list" aria-label={t.technologies}>{project.technologies.map((technology) => <li>{technology}</li>)}</ul>
+      <div class="article-body">
+        <h2>{t.projectOverview}</h2>
+        <p>{copy.overview}</p>
+        <h2>{t.projectHighlights}</h2>
+        <ul>{copy.highlights.map((highlight) => <li>{highlight}</li>)}</ul>
+      </div>
+      <a class="button primary mt-8" href={project.repository}>{t.repo} <span aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+</BaseLayout>
