@@ -13,10 +13,9 @@ const t = ui[lang];
   <div class="mt-14 grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-[50px]">
     <div>
       <h3 class="mb-7 text-2xl font-semibold tracking-tight">{t.experienceTitle}</h3>
-      <ol class="border-l border-[var(--line)] pl-6">
-        {experience.map((entry) => <li class="relative pb-7 last:pb-0">
-          <span aria-hidden="true" class="absolute -left-[29px] top-2 h-2.5 w-2.5 rounded-full bg-[var(--accent)]"></span>
-          <p class="mb-1 text-xs font-bold tracking-wide text-[var(--accent)]">{entry.period[lang]}</p>
+      <ol class="timeline-list">
+        {experience.map((entry) => <li class="timeline-entry">
+          <p class="mb-1 text-xs font-semibold tracking-wide text-[var(--muted)]">{entry.period[lang]}</p>
           <h4 class="m-0 font-semibold">{entry.role[lang]}</h4>
           <p class="mb-1 text-sm text-[var(--muted)]">{entry.organization}</p>
           {entry.description && <p class="mb-0 text-sm leading-relaxed text-[var(--muted)]">{entry.description[lang]}</p>}
@@ -25,10 +24,9 @@ const t = ui[lang];
     </div>
     <div>
       <h3 class="mb-7 text-2xl font-semibold tracking-tight">{t.educationTitle}</h3>
-      <ol class="border-l border-[var(--line)] pl-6">
-        {education.map((entry) => <li class="relative pb-7 last:pb-0">
-          <span aria-hidden="true" class="absolute -left-[29px] top-2 h-2.5 w-2.5 rounded-full bg-[var(--accent)]"></span>
-          <p class="mb-1 text-xs font-bold tracking-wide text-[var(--accent)]">{entry.period[lang]}</p>
+      <ol class="timeline-list">
+        {education.map((entry) => <li class="timeline-entry">
+          <p class="mb-1 text-xs font-semibold tracking-wide text-[var(--muted)]">{entry.period[lang]}</p>
           <h4 class="m-0 font-semibold">{entry.role[lang]}</h4>
           <p class="mb-0 text-sm text-[var(--muted)]">{entry.organization}</p>
         </li>)}

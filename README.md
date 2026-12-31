@@ -28,10 +28,16 @@ Abrí la dirección local indicada por Astro. `npm run check` verifica los tipos
 
 El selector de tema guarda la preferencia en el navegador cuando el almacenamiento está disponible; inicialmente utiliza la preferencia del sistema. Los enlaces entre idiomas llevan a la portada equivalente. Antes de agregar páginas, extender el selector para preservar la ruta correspondiente.
 
+## Vista previa al compartir
+
+Para que las redes sociales encuentren la imagen y la URL canónica, configurá `SITE_URL` con el origen público definitivo durante la compilación, por ejemplo `SITE_URL=https://ejemplo.com npm run build`. El valor debe incluir protocolo y dominio, sin ruta. La imagen general es `public/images/social-default.png` (1200 × 630). Sin `SITE_URL`, el sitio conserva título y descripción sociales, pero no genera URL canónica ni etiquetas de imagen absoluta.
+
+Opcionalmente cada artículo puede definir `socialImage: "/images/mi-imagen.png"` y `socialImageAlt: "Descripción de la imagen"` en el encabezado Markdown. Guardá la imagen en `public/images/`, usá PNG, JPEG o WebP y verificá que sea accesible públicamente. Si no se especifica, se usa la imagen general. Cada plataforma decide cómo mostrar la vista previa y puede mantener una copia en caché.
+
 ## Próximos pasos
 
 - Revisar y actualizar la trayectoria y la formación cuando sea necesario.
-- Definir y publicar el contenido inicial de los artículos.
+- Revisar y preparar nuevas publicaciones alineadas con LinkedIn.
 - Definir dominio y alojamiento; configurar URL canónicas, sitemap y datos de difusión cuando se conozca la dirección definitiva.
 - Revisar textos, diseño y enlaces de proyectos con Lucas.
 

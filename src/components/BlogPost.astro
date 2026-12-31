@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SharePost from './SharePost.astro';
 import { ui, type Language } from '../i18n/ui';
 import { blogPath, formatDate, postPath, postSlug, publishedPosts, type Post } from '../lib/posts';
 interface Props { lang: Language; post: Post }
@@ -11,7 +12,7 @@ const translation = (await publishedPosts(alternate)).find((other) => postSlug(o
 const alternateHref = translation ? postPath(alternate, postSlug(translation)) : null;
 const { Content } = await render(post);
 ---
-<BaseLayout lang={lang} title={`${post.data.title} | Lucas Luna`} description={post.data.description} alternateHref={alternateHref}>
+<BaseLayout lang={lang} title={`${post.data.title} | Lucas Luna`} description={post.data.description} alternateHref={alternateHref} pageType="article" socialImage={post.data.socialImage} socialImageAlt={post.data.socialImageAlt}>
   <article class="container py-20 md:py-28">
     <div class="article-inner">
       <a class="back-link" href={blogPath(lang)}>← {t.backToBlog}</a>
@@ -20,6 +21,7 @@ const { Content } = await render(post);
       <p class="article-description">{post.data.description}</p>
       {post.data.tags.length > 0 && <ul class="tag-list" aria-label={t.tags}>{post.data.tags.map((tag) => <li>{tag}</li>)}</ul>}
       <div class="article-body"><Content /></div>
+      <SharePost lang={lang} title={post.data.title} path={postPath(lang, postSlug(post))} />
     </div>
   </article>
 </BaseLayout>

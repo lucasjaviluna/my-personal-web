@@ -2,11 +2,16 @@
 import ThemeToggle from '../components/ThemeToggle';
 import { languages, ui, type Language } from '../i18n/ui';
 import '../styles/global.css';
-interface Props { lang: Language; title?: string; description?: string; alternateHref?: string | null }
+interface Props { lang: Language; title?: string; description?: string; alternateHref?: string | null; socialImage?: string; socialImageAlt?: string; pageType?: 'website' | 'article' }
 const { lang } = Astro.props;
 const t = ui[lang];
 const alternate = lang === 'es' ? 'en' : 'es';
 const homeHref = lang === 'es' ? '/' : '/en/';
+const pageTitle = Astro.props.title ?? t.title;
+const description = Astro.props.description ?? t.description;
+const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
+const imageUrl = Astro.site ? new URL(Astro.props.socialImage ?? '/images/social-default.png', Astro.site).href : null;
+const imageAlt = Astro.props.socialImageAlt ?? 'Lucas Luna — Desarrollo / Docencia / IA';
 const alternateHref = Astro.props.alternateHref === undefined ? (alternate === 'es' ? '/' : '/en/') : Astro.props.alternateHref;
 ---
 <!doctype html>
@@ -14,9 +19,23 @@ const alternateHref = Astro.props.alternateHref === undefined ? (alternate === '
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={Astro.props.description ?? t.description} />
+    <meta name="description" content={description} />
+    <meta property="og:type" content={Astro.props.pageType ?? 'website'} />
+    <meta property="og:site_name" content="Lucas Luna" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_AR' : 'en_US'} />
+    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    {pageUrl && <link rel="canonical" href={pageUrl} />}
+    {pageUrl && <meta property="og:url" content={pageUrl} />}
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    {imageUrl && <meta property="og:image:alt" content={imageAlt} />}
+    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+    {imageUrl && <meta name="twitter:image:alt" content={imageAlt} />}
     <meta name="color-scheme" content="light dark" />
-    <title>{Astro.props.title ?? t.title}</title>
+    <title>{pageTitle}</title>
     <script is:inline>
       try {
         const stored = localStorage.getItem('theme');
@@ -40,5 +59,31 @@ const alternateHref = Astro.props.alternateHref === undefined ? (alternate === '
     </header>
     <main id="main"><slot /></main>
     <footer><div class="container footer-inner flex flex-col justify-between gap-1 md:flex-row md:gap-5"><span>© {new Date().getFullYear()} Lucas Luna</span><span>{t.footer}</span></div></footer>
+    <script>
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if ('IntersectionObserver' in window && !reducedMotion.matches) {
+      const sections = document.querySelectorAll<HTMLElement>('main .section');
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('reveal-pending');
+            observer.unobserve(entry.target);
+          }
+        }
+      }, { rootMargin: '0px 0px -40px 0px', threshold: 0 });
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top >= window.innerHeight) {
+          section.classList.add('reveal-pending');
+          observer.observe(section);
+        }
+      });
+      reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) {
+          observer.disconnect();
+          sections.forEach((section) => section.classList.remove('reveal-pending'));
+        }
+      });
+    }
+  </script>
   </body>
 </html>
