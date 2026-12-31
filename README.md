@@ -21,6 +21,7 @@ Abrí la dirección local indicada por Astro. `npm run check` verifica los tipos
 - `src/pages/`: rutas del sitio. La portada en español vive en `/` y la inglesa en `/en/`.
 - `src/i18n/ui.ts`: textos y tipos para ambos idiomas. Al agregar una clave, mantené ambas traducciones.
 - `src/data/projects.ts`: proyectos, enlaces y contenido en ambos idiomas.
+- `src/data/experience.ts`: trayectoria y formación para la línea de tiempo, en ambos idiomas.
 - `src/layouts/`: estructura común y metadatos.
 - `src/components/`: portada y componentes compartidos; React está disponible para interacciones.
 - `src/styles/`: estilos globales y variables de los temas. Tailwind CSS está integrado mediante su plugin de Vite; usá sus clases utilitarias en los componentes y las variables de tema para los colores compartidos.
@@ -29,7 +30,7 @@ El selector de tema guarda la preferencia en el navegador cuando el almacenamien
 
 ## Próximos pasos
 
-- Completar la experiencia, formación y línea de tiempo cuando esté disponible el CV.
+- Revisar y actualizar la trayectoria y la formación cuando sea necesario.
 - Definir y publicar el contenido inicial de los artículos.
 - Definir dominio y alojamiento; configurar URL canónicas, sitemap y datos de difusión cuando se conozca la dirección definitiva.
 - Revisar textos, diseño y enlaces de proyectos con Lucas.
