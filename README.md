@@ -20,6 +20,7 @@ Abrí la dirección local indicada por Astro. `npm run check` verifica los tipos
 
 - `src/pages/`: rutas del sitio. La portada en español vive en `/` y la inglesa en `/en/`.
 - `src/i18n/ui.ts`: textos y tipos para ambos idiomas. Al agregar una clave, mantené ambas traducciones.
+- `src/data/projects.ts`: proyectos, enlaces y contenido en ambos idiomas.
 - `src/layouts/`: estructura común y metadatos.
 - `src/components/`: portada y componentes compartidos; React está disponible para interacciones.
 - `src/styles/`: estilos globales y variables de los temas. Tailwind CSS está integrado mediante su plugin de Vite; usá sus clases utilitarias en los componentes y las variables de tema para los colores compartidos.
@@ -58,3 +59,7 @@ Contenido del artículo.
 4. Para vincular una traducción, creá un archivo con la misma ruta y nombre en la carpeta del otro idioma. El selector de idioma aparece en un artículo solo cuando ambas versiones están publicadas. Cada idioma puede publicarse por separado.
 
 Los artículos se ordenan por fecha descendente. Después de integrar los cambios al repositorio, es necesario volver a generar y desplegar el sitio para publicarlos. No hay publicación automática según la fecha.
+
+## Actualizar proyectos
+
+Los proyectos se definen en `src/data/projects.ts`. Cada entrada tiene un `slug` único, nombre, repositorio, tecnologías y textos para español e inglés. El mismo contenido alimenta las tarjetas de la portada y las páginas de detalle. Para agregar uno, incorporá una entrada con ambas traducciones y ejecutá `npm run build`; Astro generará sus rutas en `/proyectos/` y `/en/projects/`. Revisá las descripciones y enlaces cuando evolucione cada repositorio.
