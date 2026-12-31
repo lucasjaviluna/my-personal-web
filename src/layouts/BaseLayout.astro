@@ -40,5 +40,31 @@ const alternateHref = Astro.props.alternateHref === undefined ? (alternate === '
     </header>
     <main id="main"><slot /></main>
     <footer><div class="container footer-inner flex flex-col justify-between gap-1 md:flex-row md:gap-5"><span>© {new Date().getFullYear()} Lucas Luna</span><span>{t.footer}</span></div></footer>
+    <script>
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if ('IntersectionObserver' in window && !reducedMotion.matches) {
+      const sections = document.querySelectorAll<HTMLElement>('main .section');
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('reveal-pending');
+            observer.unobserve(entry.target);
+          }
+        }
+      }, { rootMargin: '0px 0px -40px 0px', threshold: 0 });
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top >= window.innerHeight) {
+          section.classList.add('reveal-pending');
+          observer.observe(section);
+        }
+      });
+      reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) {
+          observer.disconnect();
+          sections.forEach((section) => section.classList.remove('reveal-pending'));
+        }
+      });
+    }
+  </script>
   </body>
 </html>

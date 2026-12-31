@@ -1,0 +1,51 @@
+---
+import { ui, type Language } from '../i18n/ui';
+interface Props { lang: Language; title: string; path: string }
+const { lang, title, path } = Astro.props;
+const t = ui[lang];
+---
+<section class="share-post" aria-labelledby="share-title" data-share-title={title} data-share-copied={t.shareCopied} data-share-copy-error={t.shareCopyError} data-share-error={t.shareError}>
+  <h2 id="share-title">{t.shareTitle}</h2>
+  <label for="share-url">{t.shareUrl}</label>
+  <input id="share-url" type="text" readonly value={path} />
+  <noscript><p class="share-status">{t.shareNoScript}</p></noscript>
+  <div class="share-actions">
+    <button class="button secondary" type="button" data-copy hidden>{t.shareCopy}</button>
+    <button class="button primary" type="button" data-native-share hidden>{t.shareNative}</button>
+  </div>
+  <p class="share-status" role="status" aria-live="polite"></p>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('.share-post').forEach((container) => {
+    const input = container.querySelector<HTMLInputElement>('#share-url');
+    const copy = container.querySelector<HTMLButtonElement>('[data-copy]');
+    const share = container.querySelector<HTMLButtonElement>('[data-native-share]');
+    const status = container.querySelector<HTMLElement>('.share-status');
+    if (!input || !copy || !share || !status) return;
+    input.value = new URL(input.value, window.location.origin).href;
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(input.value);
+        status.textContent = container.dataset.shareCopied ?? '';
+      } catch {
+        input.focus();
+        input.select();
+        status.textContent = container.dataset.shareCopyError ?? '';
+      }
+    });
+    if (navigator.share) {
+      share.hidden = false;
+      share.addEventListener('click', async () => {
+        try {
+          await navigator.share({ title: container.dataset.shareTitle, url: input.value });
+          status.textContent = '';
+        } catch (error) {
+          if (error instanceof DOMException && error.name === 'AbortError') return;
+          status.textContent = container.dataset.shareError ?? '';
+        }
+      });
+    }
+  });
+</script>

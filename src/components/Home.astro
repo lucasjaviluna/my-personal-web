@@ -12,7 +12,7 @@ const hasPosts = (await publishedPosts(lang)).length > 0;
 ---
 <BaseLayout lang={lang}>
   <section class="hero container grid grid-cols-1 items-center gap-3 pt-[70px] pb-[65px] md:min-h-[570px] md:grid-cols-[1.2fr_.8fr] md:gap-[50px] md:pt-[75px] md:pb-[85px]">
-    <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span>{t.eyebrow}</p><h1>{t.heading}</h1><p class="intro">{t.intro}</p><p class="hero-text">{t.heroText}</p><div class="flex flex-wrap gap-3"><a class="button primary" href="#projects">{t.viewProjects} <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://www.linkedin.com/in/lucasjavierluna">{t.connect} <span aria-hidden="true">↗</span></a></div></div>
+    <div class="hero-copy"><p class="eyebrow">{t.eyebrow}</p><h1>{t.heading}</h1><p class="intro">{t.intro}</p><p class="hero-text">{t.heroText}</p><div class="flex flex-wrap gap-3"><a class="button primary" href="#projects">{t.viewProjects} <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://www.linkedin.com/in/lucasjavierluna">{t.connect} <span aria-hidden="true">↗</span></a></div></div>
     <div class="hero-art" aria-hidden="true"><div class="art-grid"></div><div class="art-frame"><span class="art-top">&lt; building /&gt;</span><span class="art-symbol">L<span>.</span></span><span class="art-bottom">IDEAS → CODE → IMPACT</span></div><span class="art-plus plus-one">+</span><span class="art-plus plus-two">+</span></div>
   </section>
   <About lang={lang} />
