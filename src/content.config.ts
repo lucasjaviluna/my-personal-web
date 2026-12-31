@@ -13,6 +13,8 @@ const posts = defineCollection({
     }, 'Use a valid date in YYYY-MM-DD format'),
     tags: z.array(z.string().min(1)).default([]),
     draft: z.boolean().default(true),
+    socialImage: z.string().regex(/^\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(png|jpe?g|webp)$/i).optional(),
+    socialImageAlt: z.string().min(1).optional(),
   }),
 });
 
