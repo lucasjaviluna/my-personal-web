@@ -10,10 +10,12 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "test:seo": "node tests/site-metadata.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",
+    "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.5",
     "react": "^19.0.0",

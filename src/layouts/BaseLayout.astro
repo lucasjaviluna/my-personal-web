@@ -30,6 +30,8 @@ const alternateHref = Astro.props.alternateHref === undefined ? (alternate === '
     <meta name="twitter:description" content={description} />
     {pageUrl && <link rel="canonical" href={pageUrl} />}
     {pageUrl && <meta property="og:url" content={pageUrl} />}
+    {pageUrl && alternateHref && <link rel="alternate" hreflang={lang} href={pageUrl} />}
+    {Astro.site && alternateHref && <link rel="alternate" hreflang={alternate} href={new URL(alternateHref, Astro.site).href} />}
     {imageUrl && <meta property="og:image" content={imageUrl} />}
     {imageUrl && <meta property="og:image:alt" content={imageAlt} />}
     {imageUrl && <meta name="twitter:image" content={imageUrl} />}

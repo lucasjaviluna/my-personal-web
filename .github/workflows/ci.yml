@@ -13,3 +13,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: npm run test:seo
+      - run: npm run build
+        env:
+          SITE_URL: https://example.com
+      - run: npm run test:seo
+        env:
+          SITE_URL: https://example.com
