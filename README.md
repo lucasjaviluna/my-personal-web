@@ -26,7 +26,13 @@ Abrí la dirección local indicada por Astro. `npm run check` verifica los tipos
 - `src/components/`: portada y componentes compartidos; React está disponible para interacciones.
 - `src/styles/`: estilos globales y variables de los temas. Tailwind CSS está integrado mediante su plugin de Vite; usá sus clases utilitarias en los componentes y las variables de tema para los colores compartidos.
 
-El selector de tema guarda la preferencia en el navegador cuando el almacenamiento está disponible; inicialmente utiliza la preferencia del sistema. El selector de idioma conserva la página equivalente cuando existe; en los artículos aparece solo si la traducción está publicada.
+## Navegación y apariencia
+
+La cabecera (`src/components/Header.astro`) permanece visible al desplazarse e indica la sección activa. En pantallas de hasta 760 px, el menú lateral se cierra al elegir un enlace, tocar fuera del panel, usar el botón de cierre o pulsar Escape.
+
+El sitio usa el tema oscuro por defecto y recuerda la elección del usuario cuando el navegador permite el almacenamiento local. El selector ES/EN lleva a la página equivalente. En los artículos solo aparece si la traducción está publicada.
+
+Los títulos y enlaces de las tarjetas llevan al detalle del proyecto o la publicación. Al desplazarse por el detalle aparece el botón «Volver arriba». Tanto el desplazamiento como el menú lateral respetan la preferencia de movimiento reducido del sistema.
 
 ## Vista previa al compartir
 

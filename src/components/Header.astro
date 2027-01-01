@@ -1,0 +1,135 @@
+---
+import ThemeToggle from './ThemeToggle';
+import { languages, ui, type Language } from '../i18n/ui';
+
+interface Props {
+  lang: Language;
+  alternateHref: string | null;
+  section?: 'projects' | 'writing';
+}
+const { lang, alternateHref, section } = Astro.props;
+const t = ui[lang];
+const home = lang === 'es' ? '/' : '/en/';
+const links = [
+  { id: 'about', href: home + '#about', label: t.about },
+  { id: 'projects', href: home + '#projects', label: t.projects },
+  { id: 'writing', href: home + '#writing', label: t.writing },
+  { id: 'contact', href: home + '#contact', label: t.contact },
+];
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a href={home} class="brand" aria-label={`Lucas Luna — ${t.home}`}>L<span>.</span></a>
+    <span class="current-section">{section ? t[section] : t.home}</span>
+    <nav aria-label={t.navLabel} class="navigation">
+      {links.map(({ id, href, label }) => <a href={href} data-section={id} aria-current={section === id ? 'location' : undefined}>{label}</a>)}
+    </nav>
+    <div class="header-actions">
+      {alternateHref && (
+        <details class="language-switch">
+          <summary aria-label={`${t.language}: ${languages[lang]}`} title={t.language}>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/>
+            </svg>
+            {lang.toUpperCase()}
+          </summary>
+          <div class="language-options">
+            {(['es','en'] as const).map(code => (
+              <a lang={code} hreflang={code} href={code === lang ? Astro.url.pathname : alternateHref}
+                aria-current={code === lang ? 'page' : undefined}>
+                <strong>{code.toUpperCase()}</strong> {languages[code]}
+              </a>
+            ))}
+          </div>
+        </details>
+      )}
+      <ThemeToggle client:load lightLabel={t.themeLight} darkLabel={t.themeDark} />
+      <button class="menu-trigger" aria-label={t.navLabel} aria-controls="mobile-menu" aria-expanded="false" aria-haspopup="dialog">
+        <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <dialog id="mobile-menu" aria-label={t.navLabel}>
+    <button class="menu-close" aria-label={t.closeMenu}>
+      <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg>
+    </button>
+    <nav aria-label={t.navLabel}>
+      <a href={home} data-section="home" aria-current={!section ? 'location' : undefined}>{t.home}</a>
+      {links.map(({ id, href, label }) => <a href={href} data-section={id} aria-current={section === id ? 'location' : undefined}>{label}</a>)}
+    </nav>
+  </dialog>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('#mobile-menu')!;
+  const trigger = document.querySelector<HTMLButtonElement>('.menu-trigger')!;
+  trigger.addEventListener('click', () => {
+    menu.showModal();
+    trigger.setAttribute('aria-expanded', 'true');
+  });
+  menu.addEventListener('close', () => trigger.setAttribute('aria-expanded', 'false'));
+  async function hideMenu(destination?: string) {
+    if (!menu.open || menu.classList.contains('closing')) return;
+    menu.classList.add('closing');
+    await Promise.allSettled(menu.getAnimations().map(animation => animation.finished));
+    menu.close();
+    menu.classList.remove('closing');
+    if (destination) window.location.assign(destination);
+  }
+  menu.addEventListener('cancel', event => {
+    event.preventDefault();
+    hideMenu();
+  });
+  menu.addEventListener('click', event => {
+    const target = event.target as Element;
+    const link = target.closest('a');
+    if (link) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      hideMenu(link.href);
+    } else if (target.closest('button') || event.clientX < menu.getBoundingClientRect().left) {
+      hideMenu();
+    }
+  });
+  matchMedia('(max-width: 760px)').addEventListener('change', () => menu.close());
+
+  const language = document.querySelector<HTMLDetailsElement>('.language-switch');
+  if (language) {
+    for (const type of ['click', 'focusin']) {
+      document.addEventListener(type, event => {
+        if (!language.contains(event.target as Node)) language.open = false;
+      });
+    }
+    language.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        language.open = false;
+        language.querySelector('summary')?.focus();
+      }
+    });
+  }
+
+  const sections = [...document.querySelectorAll<HTMLElement>('main .section[id]')];
+  if (sections.length) {
+    const label = document.querySelector<HTMLElement>('.current-section')!;
+    const links = document.querySelectorAll<HTMLAnchorElement>('[data-section]');
+    let current = '';
+    function updateSection() {
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      let active = 'home';
+      for (const section of sections) {
+        if (atEnd || section.getBoundingClientRect().top <= window.innerHeight * 0.35) active = section.id;
+      }
+      if (current === active) return;
+      current = active;
+      for (const link of links) {
+        if (link.dataset.section === active) {
+          link.setAttribute('aria-current', 'location');
+          label.textContent = link.textContent;
+        } else link.removeAttribute('aria-current');
+      }
+    }
+    window.addEventListener('scroll', updateSection, { passive: true });
+    window.addEventListener('resize', updateSection);
+    updateSection();
+  }
+</script>
