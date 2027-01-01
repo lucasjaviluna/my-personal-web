@@ -8,11 +8,22 @@ const t = ui[lang];
 const posts = await publishedPosts(lang);
 const alternate = lang === 'es' ? 'en' : 'es';
 ---
-<BaseLayout lang={lang} title={`${t.blogTitle} | Lucas Luna`} description={t.blogDescription} alternateHref={blogPath(alternate)}>
+<BaseLayout section="writing" lang={lang} title={`${t.blogTitle} | Lucas Luna`} description={t.blogDescription} alternateHref={blogPath(alternate)}>
   <section class="container py-20 md:py-28">
     <p class="section-label">{t.writingLabel}</p>
     <h1 class="blog-heading">{t.blogTitle}</h1>
     <p class="section-copy mt-4">{t.blogDescription}</p>
-    {posts.length === 0 ? <p class="blog-empty mt-12">{t.blogEmpty}</p> : <div class="mt-12 grid gap-4 md:grid-cols-2">{posts.map((post) => <article class="project-card"><time class="project-number" datetime={post.data.date}>{formatDate(post.data.date, lang)}</time><h2 class="post-card-title mt-4"><a href={postPath(lang, postSlug(post))}>{post.data.title}</a></h2><p>{post.data.description}</p>{post.data.tags.length > 0 && <ul class="tag-list" aria-label={t.tags}>{post.data.tags.map((tag) => <li>{tag}</li>)}</ul>}</article>)}</div>}
+    {posts.length === 0 ? <p class="blog-empty mt-12">{t.blogEmpty}</p> : <div class="mt-12 grid gap-4 md:grid-cols-2">{posts.map((post) => {
+      const href = postPath(lang, postSlug(post));
+      return (
+        <article class="project-card">
+          <time class="project-number" datetime={post.data.date}>{formatDate(post.data.date, lang)}</time>
+          <h2 class="post-card-title mt-4"><a href={href}>{post.data.title}</a></h2>
+          <p>{post.data.description}</p>
+          {post.data.tags.length > 0 && <ul class="tag-list" aria-label={t.tags}>{post.data.tags.map((tag) => <li>{tag}</li>)}</ul>}
+          <a class="card-link" href={href}>{t.readPost} <span aria-hidden="true">→</span></a>
+        </article>
+      );
+    })}</div>}
   </section>
 </BaseLayout>

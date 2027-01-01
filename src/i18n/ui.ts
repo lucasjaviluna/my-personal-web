@@ -5,6 +5,7 @@ export const ui = {
   es: {
     title: 'Lucas Luna | Desarrollo frontend e inteligencia artificial',
     description: 'Desarrollador frontend y docente, enfocado en inteligencia artificial aplicada a la ingeniería de software.',
+    home: 'Inicio', closeMenu: 'Cerrar menú', readPost: 'Leer publicación', toTop: 'Volver arriba',
     skip: 'Ir al contenido', navLabel: 'Navegación principal', about: 'Sobre mí', projects: 'Proyectos', writing: 'Publicaciones', contact: 'Contacto',
     eyebrow: 'DESARROLLO · DOCENCIA · INTELIGENCIA ARTIFICIAL',
     heading: 'Hola, soy Lucas Luna.',
@@ -28,6 +29,7 @@ export const ui = {
   en: {
     title: 'Lucas Luna | Frontend development and artificial intelligence',
     description: 'Frontend developer and educator focused on artificial intelligence applied to software engineering.',
+    home: 'Home', closeMenu: 'Close menu', readPost: 'Read post', toTop: 'Back to top',
     skip: 'Skip to content', navLabel: 'Main navigation', about: 'About', projects: 'Projects', writing: 'Writing', contact: 'Contact',
     eyebrow: 'DEVELOPMENT · EDUCATION · ARTIFICIAL INTELLIGENCE',
     heading: 'Hi, I’m Lucas Luna.',

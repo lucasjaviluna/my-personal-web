@@ -16,7 +16,7 @@ const hasPosts = (await publishedPosts(lang)).length > 0;
     <div class="hero-art" aria-hidden="true"><div class="art-grid"></div><div class="art-frame"><span class="art-top">&lt; building /&gt;</span><span class="art-symbol">L<span>.</span></span><span class="art-bottom">IDEAS → CODE → IMPACT</span></div><span class="art-plus plus-one">+</span><span class="art-plus plus-two">+</span></div>
   </section>
   <About lang={lang} />
-  <section class="section container" id="projects"><div class="mb-9 flex items-end justify-between"><div><p class="section-label">{t.projectsLabel}</p><h2>{t.projectsTitle}</h2></div><span class="heading-mark" aria-hidden="true">↗</span></div><div class="grid grid-cols-1 gap-[18px] md:grid-cols-2">
+  <section class="section container" id="projects"><div class="mb-9"><p class="section-label">{t.projectsLabel}</p><h2>{t.projectsTitle}</h2></div><div class="grid grid-cols-1 gap-[18px] md:grid-cols-2">
     {projects.map((project, index) => <ProjectCard project={project} lang={lang} index={index} />)}
   </div></section>
   <section class="section container grid grid-cols-1 items-start gap-5 md:grid-cols-2 md:gap-[50px]" id="writing"><div><p class="section-label">{t.writingLabel}</p><h2>{t.writingTitle}</h2></div><div><p class="section-copy">{hasPosts ? t.blogDescription : t.writingText}</p><a class="back-link inline-block mt-5" href={lang === 'es' ? '/blog/' : '/en/blog/'}>{t.viewWriting} →</a></div></section>

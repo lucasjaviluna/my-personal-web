@@ -8,7 +8,7 @@ const copy = project.copy[lang];
 const t = ui[lang];
 const alternate = lang === 'es' ? 'en' : 'es';
 ---
-<BaseLayout lang={lang} title={`${project.name} | Lucas Luna`} description={copy.summary} alternateHref={projectPath(alternate, project.slug)}>
+<BaseLayout section="projects" showTop lang={lang} title={`${project.name} | Lucas Luna`} description={copy.summary} alternateHref={projectPath(alternate, project.slug)}>
   <article class="container py-20 md:py-28">
     <div class="article-inner">
       <a class="back-link" href={lang === 'es' ? '/#projects' : '/en/#projects'}>← {t.backToProjects}</a>

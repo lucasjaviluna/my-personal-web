@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 
 const read = (path) => readFile(join('dist', path), 'utf8');
 const origin = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : null;
@@ -25,7 +25,8 @@ if (!origin) {
   async function htmlPages(dir = '') {
     const pages = [];
     for (const entry of await readdir(join('dist', dir), { withFileTypes: true })) {
-      const path = join(dir, entry.name);
+      // Keep URL paths slash-separated even when the build runs on Windows.
+      const path = posix.join(dir, entry.name);
       if (entry.isDirectory()) pages.push(...await htmlPages(path));
       else if (entry.name === 'index.html') pages.push(`${origin}/${path.slice(0, -'index.html'.length)}`);
     }

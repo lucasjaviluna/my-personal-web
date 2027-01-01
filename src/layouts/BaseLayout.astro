@@ -1,12 +1,11 @@
 ---
-import ThemeToggle from '../components/ThemeToggle';
-import { languages, ui, type Language } from '../i18n/ui';
+import Header from '../components/Header.astro';
+import { ui, type Language } from '../i18n/ui';
 import '../styles/global.css';
-interface Props { lang: Language; title?: string; description?: string; alternateHref?: string | null; socialImage?: string; socialImageAlt?: string; pageType?: 'website' | 'article' }
+interface Props { section?: "projects" | "writing"; showTop?: boolean; lang: Language; title?: string; description?: string; alternateHref?: string | null; socialImage?: string; socialImageAlt?: string; pageType?: 'website' | 'article' }
 const { lang } = Astro.props;
 const t = ui[lang];
 const alternate = lang === 'es' ? 'en' : 'es';
-const homeHref = lang === 'es' ? '/' : '/en/';
 const pageTitle = Astro.props.title ?? t.title;
 const description = Astro.props.description ?? t.description;
 const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
@@ -41,27 +40,26 @@ const alternateHref = Astro.props.alternateHref === undefined ? (alternate === '
     <script is:inline>
       try {
         const stored = localStorage.getItem('theme');
-        document.documentElement.dataset.theme = stored === 'light' || stored === 'dark' ? stored : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = stored === 'light' ? 'light' : 'dark';
       } catch { document.documentElement.dataset.theme = 'dark'; }
     </script>
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main">{t.skip}</a>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a href={lang === 'es' ? '/' : '/en/'} class="brand" aria-label="Lucas Luna — home"><span class="brand-mark">L<span>.</span></span> Lucas Luna</a>
-        <nav aria-label={t.navLabel} class="navigation">
-          <a href={`${homeHref}#about`}>{t.about}</a><a href={`${homeHref}#projects`}>{t.projects}</a><a href={lang === 'es' ? '/blog/' : '/en/blog/'}>{t.writing}</a><a href={`${homeHref}#contact`}>{t.contact}</a>
-        </nav>
-        <div class="header-actions">
-          {alternateHref && <a class="language-switch" href={alternateHref} hreflang={alternate} lang={alternate} aria-label={`${t.language}: ${languages[alternate]}`}>{alternate.toUpperCase()}</a>}
-          <ThemeToggle client:load lightLabel={t.themeLight} darkLabel={t.themeDark} />
-        </div>
-      </div>
-    </header>
-    <main id="main"><slot /></main>
+    <Header lang={lang} alternateHref={alternateHref} section={Astro.props.section} />
+    <main id="main"><slot />
+      {Astro.props.showTop && <a href="#top" class="button secondary to-top" aria-label={t.toTop} title={t.toTop} hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l7-7 7 7M12 4v16"/></svg>
+      </a>}
+    </main>
     <footer><div class="container footer-inner flex flex-col justify-between gap-1 md:flex-row md:gap-5"><span>© {new Date().getFullYear()} Lucas Luna</span><span>{t.footer}</span></div></footer>
     <script>
+    const topLink = document.querySelector<HTMLElement>('.to-top');
+    if (topLink) {
+      const update = () => { topLink.hidden = window.scrollY < 180; };
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    }
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if ('IntersectionObserver' in window && !reducedMotion.matches) {
       const sections = document.querySelectorAll<HTMLElement>('main .section');

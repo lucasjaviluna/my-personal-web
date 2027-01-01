@@ -12,7 +12,7 @@ const translation = (await publishedPosts(alternate)).find((other) => postSlug(o
 const alternateHref = translation ? postPath(alternate, postSlug(translation)) : null;
 const { Content } = await render(post);
 ---
-<BaseLayout lang={lang} title={`${post.data.title} | Lucas Luna`} description={post.data.description} alternateHref={alternateHref} pageType="article" socialImage={post.data.socialImage} socialImageAlt={post.data.socialImageAlt}>
+<BaseLayout section="writing" showTop lang={lang} title={`${post.data.title} | Lucas Luna`} description={post.data.description} alternateHref={alternateHref} pageType="article" socialImage={post.data.socialImage} socialImageAlt={post.data.socialImageAlt}>
   <article class="container py-20 md:py-28">
     <div class="article-inner">
       <a class="back-link" href={blogPath(lang)}>← {t.backToBlog}</a>
