@@ -26,7 +26,7 @@ Abrí la dirección local indicada por Astro. `npm run check` verifica los tipos
 - `src/components/`: portada y componentes compartidos; React está disponible para interacciones.
 - `src/styles/`: estilos globales y variables de los temas. Tailwind CSS está integrado mediante su plugin de Vite; usá sus clases utilitarias en los componentes y las variables de tema para los colores compartidos.
 
-El selector de tema guarda la preferencia en el navegador cuando el almacenamiento está disponible; inicialmente utiliza la preferencia del sistema. Los enlaces entre idiomas llevan a la portada equivalente. Antes de agregar páginas, extender el selector para preservar la ruta correspondiente.
+El selector de tema guarda la preferencia en el navegador cuando el almacenamiento está disponible; inicialmente utiliza la preferencia del sistema. El selector de idioma conserva la página equivalente cuando existe; en los artículos aparece solo si la traducción está publicada.
 
 ## Vista previa al compartir
 
@@ -34,11 +34,17 @@ Para que las redes sociales encuentren la imagen y la URL canónica, configurá 
 
 Opcionalmente cada artículo puede definir `socialImage: "/images/mi-imagen.png"` y `socialImageAlt: "Descripción de la imagen"` en el encabezado Markdown. Guardá la imagen en `public/images/`, usá PNG, JPEG o WebP y verificá que sea accesible públicamente. Si no se especifica, se usa la imagen general. Cada plataforma decide cómo mostrar la vista previa y puede mantener una copia en caché.
 
+## Indexación y publicación
+
+Al compilar con `SITE_URL`, Astro genera `sitemap-index.xml`, los archivos de sitemap y un `robots.txt` que apunta al índice. Se incluyen las páginas generadas; los artículos en borrador no generan rutas. Las páginas con traducción publicada incluyen enlaces `hreflang` a ambas versiones. Sin `SITE_URL`, se genera un `robots.txt` sin referencia a sitemap y se omiten los enlaces absolutos; no se inventa ningún dominio.
+
+Antes de publicar, configurá `SITE_URL` con la dirección definitiva en el proveedor de alojamiento y ejecutá una compilación. Después de compilar, `npm run test:seo` verifica los archivos generados; usá la misma variable `SITE_URL` tanto para compilar como para ejecutar esa verificación. Una vez desplegado el sitio, comprobá que el sitemap, `robots.txt` y las vistas previas para compartir sean accesibles en esa dirección. La visualización final de las tarjetas depende de cada plataforma.
+
 ## Próximos pasos
 
 - Revisar y actualizar la trayectoria y la formación cuando sea necesario.
 - Revisar y preparar nuevas publicaciones alineadas con LinkedIn.
-- Definir dominio y alojamiento; configurar URL canónicas, sitemap y datos de difusión cuando se conozca la dirección definitiva.
+- Definir dominio y alojamiento; configurar `SITE_URL` y verificar sitemap, URL canónicas y vistas previas cuando se conozca la dirección definitiva.
 - Revisar textos, diseño y enlaces de proyectos con Lucas.
 
 ## Publicar artículos

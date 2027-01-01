@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
 
 const siteUrl = process.env.SITE_URL;
 if (siteUrl) {
@@ -12,7 +13,7 @@ if (siteUrl) {
 
 export default defineConfig({
   site: siteUrl || undefined,
-  integrations: [react()],
+  integrations: [react(), ...(siteUrl ? [sitemap()] : [])],
   vite: { plugins: [tailwindcss()] },
   i18n: { defaultLocale: 'es', locales: ['es', 'en'], routing: { prefixDefaultLocale: false } },
 });
